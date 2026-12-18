@@ -39,11 +39,11 @@
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F2C59'/%3E%3Crect x='3' y='3' width='58' height='58' rx='11' fill='none' stroke='%23D97706' stroke-width='2.5'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='26' fill='%23FFFFFF'%3ELP%3C/text%3E%3Crect x='14' y='49' width='36' height='4' rx='2' fill='%23DC2626'/%3E%3C/svg%3E"
     />
 
-    <!-- Tipografías editorial y moderna con fallback instantáneo -->
+    <!-- Tipografías editorial boutique de lujo con fallback instantáneo -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,600;1,6..96,500;1,6..96,600&family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap"
       rel="stylesheet"
     />
 
@@ -71,6 +71,9 @@
         --navy: #0f2c59;
         --navy-deep: #091d3d;
         --navy-mid: #1e3a8a;
+        --coral: #e14a4a;
+        --coral-hover: #c53333;
+        --coral-soft: #f87171;
         --red: #dc2626;
         --red-hover: #b91c1c;
         --gold: #d97706;
@@ -80,12 +83,14 @@
         --ink-body: #334155;
         --ink-muted: #64748b;
         --border: #e2e8f0;
-        --radius: 14px;
+        --radius: 16px;
         --radius-sm: 10px;
-        --shadow-sm: 0 4px 16px rgba(15, 44, 89, 0.06);
-        --shadow-md: 0 12px 32px rgba(15, 44, 89, 0.12);
-        --font-display: "Playfair Display", Georgia, serif;
-        --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        --shadow-sm: 0 4px 18px rgba(9, 29, 61, 0.06);
+        --shadow-md: 0 16px 40px rgba(9, 29, 61, 0.14);
+        --font-display: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        --font-editorial: "Bodoni Moda", Georgia, "Times New Roman", serif;
+        --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        --font-mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
         --ease: cubic-bezier(0.16, 1, 0.3, 1);
       }
 
@@ -1759,6 +1764,774 @@
           transform: none;
           transition: none;
         }
+        .split-word,
+        .marquee-track,
+        .manifesto-word {
+          animation: none !important;
+          transition: none !important;
+          opacity: 1 !important;
+          transform: none !important;
+        }
+      }
+
+      /* =====================================================================
+         BOUTIQUE LUXURY UPGRADE: Typography, Nested Radii, Motion & Mobile Fit
+         ===================================================================== */
+
+      /* 1. Editorial Typography Pairing (Inter Bold + Bodoni Moda Italic + Space Mono) */
+      .brand-wordmark {
+        font-family: var(--font-editorial);
+        font-style: italic;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+
+      .hero-kicker,
+      .section-kicker,
+      .reserve-kicker,
+      .quick-rate-price,
+      .quick-rate-sub,
+      .room-kicker,
+      .carousel-counter,
+      .map-overlay-sub,
+      .hero-facade-caption > span:last-child,
+      .topic-label,
+      .hero-facts strong {
+        font-family: var(--font-mono);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .hero-kicker {
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: #f8a3a3;
+        letter-spacing: 0.09em;
+      }
+
+      .section-kicker,
+      .reserve-kicker {
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.09em;
+      }
+
+      .section-kicker {
+        color: var(--coral);
+      }
+
+      .reserve-kicker {
+        color: var(--coral-soft);
+      }
+
+      .hero-title {
+        font-family: var(--font-sans);
+        font-weight: 800;
+        letter-spacing: -0.05em;
+        line-height: 1.04;
+        font-size: clamp(2.1rem, 5.4vw, 3.65rem);
+        text-wrap: balance;
+      }
+
+      .section-title,
+      .reserve-heading,
+      .room-title,
+      .service-title {
+        font-family: var(--font-sans);
+        font-weight: 700;
+        letter-spacing: -0.05em;
+        text-wrap: balance;
+      }
+
+      .hero-title em,
+      .section-title em,
+      .reserve-heading em {
+        font-family: var(--font-editorial);
+        font-style: italic;
+        font-weight: 500;
+        letter-spacing: -0.015em;
+        font-size: 1.12em;
+        line-height: 0.96;
+      }
+
+      .hero-title em {
+        color: #ffd8c2;
+      }
+
+      .section-title em {
+        color: var(--coral);
+      }
+
+      .reserve-heading em.accent-gold {
+        color: #ff8c8c;
+      }
+
+      .quick-rate-price {
+        font-weight: 700;
+        color: var(--coral);
+        letter-spacing: -0.03em;
+      }
+
+      .quick-rate-sub {
+        font-size: 0.62rem;
+        letter-spacing: 0.05em;
+      }
+
+      .room-kicker {
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: var(--coral);
+        letter-spacing: 0.03em;
+      }
+
+      .carousel-counter {
+        font-size: 0.74rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+      }
+
+      .contact-phone {
+        font-family: var(--font-mono);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+
+      /* 2. Mathematical Nested Border Radii: r_inner = r_outer - padding */
+      .hero-facade-card {
+        border-radius: 20px;
+        padding: 6px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        background: rgba(9, 29, 61, 0.72);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+      }
+
+      @media (min-width: 900px) {
+        .hero-facade-card img {
+          border-radius: 14px 14px 8px 8px;
+        }
+        .hero-facade-caption {
+          margin-top: 6px;
+          border-radius: 8px 8px 14px 14px;
+          background: rgba(15, 44, 89, 0.88);
+          padding: 10px 14px;
+          font-size: 0.76rem;
+        }
+        .hero-facade-caption > span:last-child {
+          color: #ffd8c2;
+          font-size: 0.68rem;
+          font-weight: 700;
+        }
+      }
+
+      .room-card,
+      .service-card {
+        border-radius: 16px;
+        padding: 6px;
+        border: 1px solid var(--border);
+        background: #ffffff;
+        position: relative;
+        transition:
+          opacity 0.28s var(--ease),
+          filter 0.28s var(--ease),
+          transform 0.32s var(--ease),
+          border-color 0.28s var(--ease),
+          box-shadow 0.32s var(--ease);
+      }
+
+      .room-media,
+      .service-media {
+        border-radius: 10px;
+        position: relative;
+        overflow: hidden;
+        cursor: zoom-in;
+      }
+
+      .service-media {
+        cursor: zoom-in;
+      }
+
+      .room-media-fade {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0;
+        transform: scale(1.045);
+        transition: opacity 0.42s var(--ease), transform 0.56s var(--ease);
+        pointer-events: none;
+      }
+
+      .room-media-fade.is-active {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      .room-gallery-tabs {
+        padding: 8px 6px 0;
+        border-radius: 0;
+      }
+
+      .room-gallery-btn {
+        border-radius: 8px;
+        font-family: var(--font-sans);
+        letter-spacing: -0.01em;
+      }
+
+      .room-body {
+        padding: 10px 8px 8px;
+      }
+
+      @media (min-width: 768px) {
+        .room-body {
+          padding: 14px 10px 10px;
+        }
+      }
+
+      .service-body {
+        padding: 14px 10px 10px;
+      }
+
+      .btn-details,
+      .btn-room-wa,
+      .service-btn,
+      .topic-btn,
+      .btn,
+      .btn-header-wa {
+        border-radius: 8px;
+      }
+
+      .service-tabs {
+        border-radius: 12px;
+        padding: 4px;
+      }
+
+      .service-tab {
+        border-radius: 8px;
+      }
+
+      .included-strip {
+        border-radius: 16px;
+        padding: 10px;
+      }
+
+      .included-thumb {
+        border-radius: 6px;
+      }
+
+      .map-card {
+        border-radius: 20px;
+        padding: 6px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+      }
+
+      .map-card iframe {
+        border-radius: 14px;
+      }
+
+      .map-overlay-card {
+        top: 16px;
+        left: 16px;
+        border-radius: 14px;
+        padding: 10px 12px;
+      }
+
+      .map-open-btn {
+        border-radius: 6px;
+      }
+
+      .photo-lightbox {
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        animation: lightboxFadeIn 0.22s var(--ease);
+      }
+
+      .photo-lightbox-inner {
+        border-radius: 18px;
+        padding: 8px;
+        background: #09152b;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        box-shadow: 0 28px 64px rgba(0, 0, 0, 0.52);
+        animation: lightboxScaleIn 0.26s var(--ease);
+      }
+
+      .photo-lightbox-inner img {
+        border-radius: 10px;
+        object-fit: contain;
+        max-height: 76dvh;
+      }
+
+      .photo-lightbox-caption {
+        padding: 10px 12px 6px;
+        font-family: var(--font-sans);
+        font-size: 0.84rem;
+        color: rgba(248, 250, 252, 0.86);
+        text-align: center;
+      }
+
+      @keyframes lightboxFadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+
+      @keyframes lightboxScaleIn {
+        from { opacity: 0; transform: scale(0.96); }
+        to { opacity: 1; transform: scale(1); }
+      }
+
+      /* 3. Dim Siblings + Border Draw on Cards (Desktop Hover) */
+      @media (hover: hover) and (pointer: fine) {
+        .rooms-track:hover .room-card:not(:hover),
+        .services-track:hover .service-card:not(:hover) {
+          opacity: 0.66;
+          filter: saturate(0.8);
+          transform: scale(0.988);
+        }
+
+        .room-card::before,
+        .room-card::after,
+        .service-card::before,
+        .service-card::after {
+          content: "";
+          position: absolute;
+          pointer-events: none;
+          border-radius: 16px;
+          inset: -1px;
+          z-index: 4;
+          opacity: 0;
+          transition: opacity 0.25s var(--ease), transform 0.45s var(--ease);
+        }
+
+        .room-card::before,
+        .service-card::before {
+          border-top: 2px solid var(--coral);
+          border-right: 2px solid var(--coral);
+          transform: scaleX(0);
+          transform-origin: left top;
+        }
+
+        .room-card::after,
+        .service-card::after {
+          border-bottom: 2px solid var(--navy);
+          border-left: 2px solid var(--navy);
+          transform: scaleX(0);
+          transform-origin: right bottom;
+        }
+
+        .room-card:hover,
+        .service-card:hover {
+          transform: translateY(-4px);
+          box-shadow: 0 20px 44px rgba(9, 29, 61, 0.14);
+          border-color: transparent;
+          z-index: 3;
+        }
+
+        .room-card:hover::before,
+        .room-card:hover::after,
+        .service-card:hover::before,
+        .service-card:hover::after {
+          opacity: 1;
+          transform: scaleX(1);
+        }
+      }
+
+      /* 4. Hero Split Text Entrance + Discreet Luxury Marquee */
+      .split-mask {
+        display: inline-block;
+        overflow: hidden;
+        vertical-align: bottom;
+        padding-bottom: 0.06em;
+        margin-bottom: -0.06em;
+      }
+
+      .split-word {
+        display: inline-block;
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .js-hero-enter .split-word {
+        animation: splitWordReveal 0.68s var(--ease) both;
+      }
+
+      @keyframes splitWordReveal {
+        from {
+          opacity: 0;
+          transform: translateY(108%);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .hero-marquee {
+        position: relative;
+        z-index: 3;
+        background: #07152e;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+        border-bottom: 1px solid rgba(225, 74, 74, 0.35);
+        color: rgba(248, 250, 252, 0.88);
+        overflow: hidden;
+        padding-block: 10px;
+      }
+
+      .marquee-track {
+        display: flex;
+        width: max-content;
+        animation: marqueeScroll 30s linear infinite;
+        will-change: transform;
+      }
+
+      .hero-marquee:hover .marquee-track {
+        animation-play-state: paused;
+      }
+
+      .marquee-group {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        padding-right: 28px;
+      }
+
+      .marquee-item {
+        font-family: var(--font-mono);
+        font-size: 0.71rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        white-space: nowrap;
+        color: rgba(248, 250, 252, 0.88);
+      }
+
+      .marquee-dot {
+        color: var(--coral-soft);
+        font-size: 0.8rem;
+      }
+
+      @keyframes marqueeScroll {
+        from { transform: translateX(0); }
+        to { transform: translateX(-50%); }
+      }
+
+      /* 5. Compact Manifesto Strip with Scroll-Linked Text Highlight */
+      .manifesto-strip {
+        background: #ffffff;
+        border-bottom: 1px solid var(--border);
+        padding-block: 18px;
+      }
+
+      @media (min-width: 768px) {
+        .manifesto-strip {
+          padding-block: 28px;
+        }
+      }
+
+      .manifesto-text {
+        font-family: var(--font-sans);
+        font-size: clamp(0.98rem, 2.2vw, 1.48rem);
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        line-height: 1.32;
+        color: var(--navy);
+        margin: 0;
+        max-width: 48ch;
+        text-wrap: balance;
+      }
+
+      .manifesto-text em {
+        font-family: var(--font-editorial);
+        font-style: italic;
+        font-weight: 500;
+        letter-spacing: -0.01em;
+        color: var(--coral);
+      }
+
+      .manifesto-word {
+        transition: opacity 0.25s var(--ease), color 0.25s var(--ease);
+        opacity: 1;
+      }
+
+      .js-animate .manifesto-word {
+        opacity: 0.24;
+      }
+
+      .js-animate .manifesto-word.lit {
+        opacity: 1;
+      }
+
+      /* 6. CTA Microinteractions: Shine, Ripple & Morph to Loader */
+      .btn-shine,
+      .btn-room-wa,
+      .btn-header-wa,
+      .btn-red,
+      .btn-gold,
+      .service-btn,
+      .topic-btn {
+        position: relative;
+        overflow: hidden;
+        isolation: isolate;
+      }
+
+      .btn-red::before,
+      .btn-gold::before,
+      .btn-room-wa::before,
+      .btn-header-wa::before {
+        content: "";
+        position: absolute;
+        top: -20%;
+        left: -60%;
+        width: 42%;
+        height: 140%;
+        background: linear-gradient(
+          115deg,
+          transparent 0%,
+          rgba(255, 255, 255, 0.34) 50%,
+          transparent 100%
+        );
+        transform: skewX(-18deg) translateX(0);
+        transition: transform 0.62s var(--ease);
+        pointer-events: none;
+        z-index: 1;
+      }
+
+      .btn-red:hover::before,
+      .btn-gold:hover::before,
+      .btn-room-wa:hover::before,
+      .btn-header-wa:hover::before {
+        transform: skewX(-18deg) translateX(460%);
+      }
+
+      .btn-ripple {
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.38);
+        transform: scale(0);
+        animation: rippleAnim 0.56s var(--ease) forwards;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .service-btn .btn-ripple,
+      .btn-details .btn-ripple {
+        background: rgba(15, 44, 89, 0.16);
+      }
+
+      @keyframes rippleAnim {
+        to {
+          transform: scale(2.8);
+          opacity: 0;
+        }
+      }
+
+      .btn-loader-spinner {
+        width: 15px;
+        height: 15px;
+        border-radius: 50%;
+        border: 2px solid rgba(255, 255, 255, 0.35);
+        border-top-color: #ffffff;
+        animation: spinLoader 0.68s linear infinite;
+        flex-shrink: 0;
+      }
+
+      @keyframes spinLoader {
+        to { transform: rotate(360deg); }
+      }
+
+      .btn-primary-wa.is-morphing {
+        background: var(--navy-mid);
+        pointer-events: none;
+      }
+
+      /* 7. Exact Mobile Compact Fit & Containment (@media (max-width: 768px)) */
+      @media (max-width: 768px) {
+        .hero {
+          min-height: auto;
+          padding-block: 26px 28px;
+        }
+
+        .hero-kicker {
+          font-size: 0.66rem;
+          margin-bottom: 8px;
+        }
+
+        .hero-title {
+          font-size: clamp(1.88rem, 8.2vw, 2.35rem);
+          margin-bottom: 10px;
+        }
+
+        .hero-sub {
+          font-size: 0.92rem;
+          line-height: 1.48;
+          margin-bottom: 16px;
+        }
+
+        .hero-cta-row {
+          gap: 8px;
+          margin-bottom: 16px;
+        }
+
+        .hero-cta-row .btn {
+          min-height: 46px;
+          padding: 10px 16px;
+          font-size: 0.9rem;
+        }
+
+        .hero-facts {
+          padding-top: 12px;
+          gap: 6px 12px;
+          font-size: 0.78rem;
+        }
+
+        .manifesto-strip {
+          padding-block: 14px;
+        }
+
+        .manifesto-text {
+          font-size: 0.92rem;
+          line-height: 1.3;
+        }
+
+        #habitaciones.section {
+          padding-block: 14px 20px;
+        }
+
+        .section-header-row {
+          margin-bottom: 8px;
+        }
+
+        .quick-rates-bar {
+          margin-bottom: 10px;
+          gap: 5px;
+        }
+
+        .quick-rate-pill {
+          padding: 6px 8px;
+          border-radius: 10px;
+        }
+
+        .quick-rate-price {
+          font-size: 1.02rem;
+        }
+
+        .rooms-track,
+        .services-track {
+          scroll-snap-type: x mandatory;
+          -webkit-overflow-scrolling: touch;
+          padding-right: 18px;
+          gap: 12px;
+        }
+
+        .room-card {
+          flex: 0 0 89%;
+          padding: 5px;
+          border-radius: 15px;
+        }
+
+        .room-media {
+          aspect-ratio: 16 / 9;
+          border-radius: 10px;
+        }
+
+        .room-gallery-tabs {
+          padding: 6px 4px 0;
+          gap: 5px;
+        }
+
+        .room-gallery-btn {
+          min-height: 30px;
+          padding: 3px 9px;
+          font-size: 0.71rem;
+        }
+
+        .room-body {
+          padding: 8px 6px 6px;
+        }
+
+        .room-kicker {
+          font-size: 0.68rem;
+          margin-bottom: 2px;
+        }
+
+        .room-title {
+          font-size: 1.02rem;
+          margin-bottom: 3px;
+        }
+
+        .room-desc {
+          font-size: 0.79rem;
+          line-height: 1.28;
+          margin-bottom: 6px;
+        }
+
+        .room-includes {
+          gap: 2px;
+          margin-bottom: 8px;
+          font-size: 0.76rem;
+          line-height: 1.26;
+        }
+
+        .room-actions .btn-details,
+        .room-actions .btn-room-wa {
+          min-height: 44px;
+          font-size: 0.82rem;
+          padding: 0 11px;
+        }
+
+        .service-card {
+          flex: 0 0 86%;
+          padding: 5px;
+          border-radius: 15px;
+        }
+
+        .service-media {
+          aspect-ratio: 16 / 10;
+          border-radius: 10px;
+        }
+
+        .service-body {
+          padding: 12px 8px 8px;
+        }
+
+        .reserve-section {
+          padding-block: 38px;
+        }
+
+        .topic-buttons {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 7px;
+          width: 100%;
+          box-sizing: border-box;
+        }
+
+        .topic-btn {
+          box-sizing: border-box;
+          max-width: 100%;
+          flex: 1 1 auto;
+          min-height: 42px;
+          padding: 7px 11px;
+          font-size: 0.78rem;
+          white-space: normal;
+          text-align: center;
+          line-height: 1.2;
+        }
+
+        .reserve-actions {
+          width: 100%;
+          box-sizing: border-box;
+        }
+
+        .reserve-actions .btn {
+          width: 100%;
+          box-sizing: border-box;
+          min-height: 46px;
+          padding: 10px 12px;
+          font-size: 0.86rem;
+        }
       }
     </style>
   </head>
@@ -1855,7 +2628,15 @@
         <div class="container hero-grid">
           <div>
             <p class="hero-kicker">Av. 28 de Julio · Atención 24 Horas y Cochera Privada</p>
-            <h1 class="hero-title">Descansa con total privacidad, limpieza y confort</h1>
+            <h1 class="hero-title" id="hero-split-title">
+              <span class="split-mask"><span class="split-word" style="animation-delay:0.02s">Descansa</span></span>
+              <span class="split-mask"><span class="split-word" style="animation-delay:0.07s">con</span></span>
+              <span class="split-mask"><span class="split-word" style="animation-delay:0.12s">total</span></span>
+              <span class="split-mask"><em class="split-word" style="animation-delay:0.18s">privacidad,</em></span>
+              <span class="split-mask"><em class="split-word" style="animation-delay:0.24s">limpieza</em></span>
+              <span class="split-mask"><span class="split-word" style="animation-delay:0.30s">y</span></span>
+              <span class="split-mask"><em class="split-word" style="animation-delay:0.36s">confort</em></span>
+            </h1>
             <p class="hero-sub">
               8 habitaciones impecables y totalmente equipadas para estadías cortas o noche completa.
               Ingreso discreto, baño privado, Smart TV, agua caliente y cochera interior segura.
@@ -1907,13 +2688,56 @@
         </div>
       </section>
 
+      <!-- Cinta Marquee Horizontal Discreta -->
+      <div class="hero-marquee" aria-label="Servicios destacados las 24 horas">
+        <div class="marquee-track">
+          <div class="marquee-group">
+            <span class="marquee-item">Atención 24 Horas</span>
+            <span class="marquee-dot" aria-hidden="true">•</span>
+            <span class="marquee-item">Cochera Privada</span>
+            <span class="marquee-dot" aria-hidden="true">•</span>
+            <span class="marquee-item">Ingreso Discreto</span>
+            <span class="marquee-dot" aria-hidden="true">•</span>
+            <span class="marquee-item">Smart TV &amp; Wi-Fi</span>
+            <span class="marquee-dot" aria-hidden="true">•</span>
+            <span class="marquee-item">Agua Caliente 24H</span>
+            <span class="marquee-dot" aria-hidden="true">•</span>
+            <span class="marquee-item">Av. 28 de Julio</span>
+            <span class="marquee-dot" aria-hidden="true">•</span>
+          </div>
+          <div class="marquee-group" aria-hidden="true">
+            <span class="marquee-item">Atención 24 Horas</span>
+            <span class="marquee-dot" aria-hidden="true">•</span>
+            <span class="marquee-item">Cochera Privada</span>
+            <span class="marquee-dot" aria-hidden="true">•</span>
+            <span class="marquee-item">Ingreso Discreto</span>
+            <span class="marquee-dot" aria-hidden="true">•</span>
+            <span class="marquee-item">Smart TV &amp; Wi-Fi</span>
+            <span class="marquee-dot" aria-hidden="true">•</span>
+            <span class="marquee-item">Agua Caliente 24H</span>
+            <span class="marquee-dot" aria-hidden="true">•</span>
+            <span class="marquee-item">Av. 28 de Julio</span>
+            <span class="marquee-dot" aria-hidden="true">•</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Manifiesto Compacto de Privacidad (Scroll Text Highlight) -->
+      <div class="manifesto-strip">
+        <div class="container">
+          <p class="manifesto-text" id="manifesto-text">
+            Tu espacio reservado en Av. 28 de Julio: <em>habitaciones impecables</em>, ingreso directo con cochera interior y <em>atención real</em> las 24 horas.
+          </p>
+        </div>
+      </div>
+
       <!-- Catálogo de Habitaciones y Tarifas (Directo al grano) -->
       <section class="section section-soft" id="habitaciones">
         <div class="container">
           <div class="section-header-row">
             <div>
               <p class="section-kicker">Precios directos · 8 habitaciones</p>
-              <h2 class="section-title">Habitaciones y tarifas</h2>
+              <h2 class="section-title">Habitaciones y <em>tarifas</em></h2>
               <p class="section-lead">
                 Elige entre simple (Confort) o habitaciones grandes con sillón tántrico (Superior y Suite con luces LED).
               </p>
@@ -2138,7 +2962,7 @@
       <section class="section" id="servicios">
         <div class="container">
           <p class="section-kicker">Atención y respaldo</p>
-          <h2 class="section-title">Servicios del hostal las 24 horas</h2>
+          <h2 class="section-title">Servicios las <em>24 horas</em></h2>
           <p class="section-lead">
             Pensamos en todo lo que necesitas durante tu estadía para que entres con tranquilidad y no
             tengas que salir por nada.
@@ -2275,7 +3099,7 @@
           <div class="reveal">
             <p class="reserve-kicker">Av. 28 de Julio (MC6X+948) · Atención 24 Horas</p>
             <h2 class="reserve-heading">
-              Agendemos <span class="accent-gold">tu reserva</span>
+              Agendemos <em class="accent-gold">tu reserva</em>
             </h2>
             <a href="tel:+51976483144" class="contact-phone tabular">+51 976 483 144</a>
             <p class="reserve-sub">
@@ -2395,6 +3219,7 @@
       <div class="photo-lightbox-inner">
         <button type="button" class="photo-lightbox-close" id="photo-lightbox-close" aria-label="Cerrar imagen">✕</button>
         <img id="photo-lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="" />
+        <p class="photo-lightbox-caption" id="photo-lightbox-caption"></p>
       </div>
     </div>
 
@@ -2463,16 +3288,34 @@
           }
         });
 
-        // 2b. Room Card Photo Gallery Switcher
+        // 2b. Room Card Photo Gallery Switcher (Smooth Crossfade + Subtle Zoom)
         document.querySelectorAll(".room-gallery-btn").forEach(function (btn) {
           btn.addEventListener("click", function () {
             var targetImgId = btn.getAttribute("data-img-target");
             var newSrc = btn.getAttribute("data-src");
             var newAlt = btn.getAttribute("data-alt");
             var imgEl = targetImgId ? document.getElementById(targetImgId) : null;
-            if (imgEl && newSrc) {
-              imgEl.src = newSrc;
-              if (newAlt) imgEl.alt = newAlt;
+            if (imgEl && newSrc && imgEl.getAttribute("src") !== newSrc) {
+              var mediaWrap = imgEl.parentElement;
+              if (mediaWrap && !prefersReducedMotion()) {
+                var existingFade = mediaWrap.querySelector(".room-media-fade");
+                if (existingFade) existingFade.remove();
+                var fadeImg = document.createElement("img");
+                fadeImg.className = "room-media-fade";
+                fadeImg.src = newSrc;
+                fadeImg.alt = newAlt || "";
+                mediaWrap.appendChild(fadeImg);
+                void fadeImg.offsetWidth;
+                fadeImg.classList.add("is-active");
+                window.setTimeout(function () {
+                  imgEl.src = newSrc;
+                  if (newAlt) imgEl.alt = newAlt;
+                  fadeImg.remove();
+                }, 430);
+              } else {
+                imgEl.src = newSrc;
+                if (newAlt) imgEl.alt = newAlt;
+              }
             }
             var wrap = btn.parentElement;
             if (wrap) {
@@ -2483,7 +3326,11 @@
           });
         });
 
-        // 3. Room Card Accordion ("Ver detalles")
+        function prefersReducedMotion() {
+          return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        }
+
+        // 3. Room Card Accordion ("Detalles" / "Ocultar")
         document.querySelectorAll(".btn-details").forEach(function (btn) {
           btn.addEventListener("click", function () {
             var targetId = btn.getAttribute("data-target");
@@ -2494,7 +3341,7 @@
             panel.classList.toggle("open", !expanded);
             var label = btn.querySelector("span");
             if (label) {
-              label.textContent = expanded ? "Ver detalles" : "Ocultar detalles";
+              label.textContent = expanded ? "Detalles" : "Ocultar";
             }
           });
         });
@@ -2637,7 +3484,22 @@
           var msg = "Hola, deseo consultar disponibilidad para " + topicName + " en Hostal La Posada del Sarcco.";
           if (contactWaBtn) {
             contactWaBtn.setAttribute("href", phoneBase + encodeURIComponent(msg));
+            morphWaButton(topicName);
           }
+        }
+
+        var morphTimer = null;
+        var waOriginalMarkup = contactWaBtn ? contactWaBtn.innerHTML : "";
+        function morphWaButton(topicName) {
+          if (!contactWaBtn || prefersReducedMotion()) return;
+          if (morphTimer) window.clearTimeout(morphTimer);
+          contactWaBtn.classList.add("is-morphing");
+          contactWaBtn.innerHTML = '<span class="btn-loader-spinner" aria-hidden="true"></span><span>Preparando consulta...</span>';
+          morphTimer = window.setTimeout(function () {
+            contactWaBtn.classList.remove("is-morphing");
+            contactWaBtn.innerHTML = waOriginalMarkup;
+            morphTimer = null;
+          }, 420);
         }
 
         if (topicButtonsWrap) {
@@ -2702,24 +3564,30 @@
             node.classList.add("is-visible");
           });
         }
-        // 8. Tap-to-zoom for compact included thumbnails
+        // 8. Tap-to-zoom Lightbox for ALL room photos, service photos & compact included thumbnails
         var lightbox = document.getElementById("photo-lightbox");
         var lightboxImg = document.getElementById("photo-lightbox-img");
+        var lightboxCaption = document.getElementById("photo-lightbox-caption");
         var lightboxClose = document.getElementById("photo-lightbox-close");
-        var thumbImages = document.querySelectorAll(".included-thumb img");
+        var zoomableImages = document.querySelectorAll(".included-thumb img, .room-media > img:first-child, .service-media img");
 
         function closeLightbox() {
           if (lightbox) {
             lightbox.hidden = true;
+            document.body.style.overflow = "";
           }
         }
 
         if (lightbox && lightboxImg) {
-          thumbImages.forEach(function (img) {
+          zoomableImages.forEach(function (img) {
             img.addEventListener("click", function () {
               lightboxImg.src = img.src;
               lightboxImg.alt = img.alt || "";
+              if (lightboxCaption) {
+                lightboxCaption.textContent = img.alt || "";
+              }
               lightbox.hidden = false;
+              document.body.style.overflow = "hidden";
             });
           });
 
@@ -2737,6 +3605,74 @@
             if (e.key === "Escape" && !lightbox.hidden) {
               closeLightbox();
             }
+          });
+        }
+
+        // 9. Hero Split Text Entrance (only for interactive human visitors)
+        if (!isBot && !prefersReduced) {
+          document.documentElement.classList.add("js-hero-enter");
+        }
+
+        // 10. Scroll-linked Text Highlight / Reveal on Manifesto
+        var manifestoEl = document.getElementById("manifesto-text");
+        if (manifestoEl && !isBot && !prefersReduced) {
+          var wrapNodes = function (node) {
+            if (node.nodeType === 3) {
+              var parts = node.textContent.split(/(\s+)/);
+              var frag = document.createDocumentFragment();
+              parts.forEach(function (part) {
+                if (!part) return;
+                if (/^\s+$/.test(part)) {
+                  frag.appendChild(document.createTextNode(part));
+                } else {
+                  var span = document.createElement("span");
+                  span.className = "manifesto-word";
+                  span.textContent = part;
+                  frag.appendChild(span);
+                }
+              });
+              node.parentNode.replaceChild(frag, node);
+            } else if (node.nodeType === 1) {
+              Array.prototype.slice.call(node.childNodes).forEach(wrapNodes);
+            }
+          };
+          wrapNodes(manifestoEl);
+          var mWords = Array.prototype.slice.call(manifestoEl.querySelectorAll(".manifesto-word"));
+
+          function updateManifestoHighlight() {
+            var rect = manifestoEl.getBoundingClientRect();
+            var vh = window.innerHeight || 720;
+            var start = vh * 0.92;
+            var end = vh * 0.38;
+            var progress = (start - rect.top) / (start - end);
+            progress = Math.max(0, Math.min(1, progress));
+            var litCount = Math.round(progress * mWords.length);
+            mWords.forEach(function (w, i) {
+              w.classList.toggle("lit", i < litCount);
+            });
+          }
+
+          window.addEventListener("scroll", updateManifestoHighlight, { passive: true });
+          updateManifestoHighlight();
+        }
+
+        // 11. Subtle Ink Ripple on CTAs, Buttons & Topic Chips
+        if (!prefersReduced) {
+          document.querySelectorAll(".btn, .btn-room-wa, .btn-header-wa, .service-btn, .topic-btn, .btn-details").forEach(function (el) {
+            el.addEventListener("pointerdown", function (e) {
+              var rect = el.getBoundingClientRect();
+              var size = Math.max(rect.width, rect.height);
+              var ripple = document.createElement("span");
+              ripple.className = "btn-ripple";
+              ripple.style.width = size + "px";
+              ripple.style.height = size + "px";
+              ripple.style.left = (e.clientX - rect.left - size / 2) + "px";
+              ripple.style.top = (e.clientY - rect.top - size / 2) + "px";
+              el.appendChild(ripple);
+              window.setTimeout(function () {
+                ripple.remove();
+              }, 600);
+            });
           });
         }
       })();
